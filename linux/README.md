@@ -31,7 +31,6 @@ is self-contained and does not depend on files from `mac/`.
 | `.config/hypr/bindings.conf` | `~/.config/hypr/bindings.conf` |
 | `.config/hypr/hyprland.conf` | `~/.config/hypr/hyprland.conf` |
 | `.config/hypr/hypridle.conf` | `~/.config/hypr/hypridle.conf` |
-| `.config/alacritty/alacritty.toml` | `~/.config/alacritty/alacritty.toml` |
 | `.config/tmux/tmux.conf.local` | `~/.config/tmux/tmux.conf.local` |
 | `.config/nvim/lua/plugins/tmux-navigator.lua` | `~/.config/nvim/lua/plugins/tmux-navigator.lua` |
 

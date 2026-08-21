@@ -143,12 +143,11 @@ backup_and_link "$LINUX_DIR/.config/opencode/tui.json" "$HOME/.config/opencode/t
 print_step "Linking Herdr config..."
 backup_and_link "$LINUX_DIR/.config/herdr/config.toml" "$HOME/.config/herdr/config.toml"
 
-print_step "Linking user-owned Hyprland + Alacritty configs..."
-mkdir -p "$HOME/.config/hypr" "$HOME/.config/alacritty"
+print_step "Linking user-owned Hyprland configs..."
+mkdir -p "$HOME/.config/hypr"
 backup_and_link "$LINUX_DIR/.config/hypr/bindings.conf" "$HOME/.config/hypr/bindings.conf"
 backup_and_link "$LINUX_DIR/.config/hypr/hyprland.conf" "$HOME/.config/hypr/hyprland.conf"
 backup_and_link "$LINUX_DIR/.config/hypr/hypridle.conf" "$HOME/.config/hypr/hypridle.conf"
-backup_and_link "$LINUX_DIR/.config/alacritty/alacritty.toml" "$HOME/.config/alacritty/alacritty.toml"
 
 # Theme-influenced files: copy as a starting point, don't symlink. Omarchy's
 # theme switcher rewrites these, and we don't want those edits flowing back
