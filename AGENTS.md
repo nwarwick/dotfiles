@@ -20,7 +20,7 @@ must continue to work using only files beneath its own directory.
 | Path | Purpose |
 |---|---|
 | `mac/` | Plain Zsh, tmux, Git, mise, LazyVim, OpenCode, and Homebrew baseline |
-| `linux/` | Preserved Omarchy shell, desktop, agent, and optional app configs |
+| `linux/` | Preserved Omarchy shell, personal Lua overrides, agent, and optional app configs |
 | `mac/setup-macos.sh` | macOS installer |
 | `linux/setup-linux.sh` | Linux installer |
 
@@ -46,7 +46,7 @@ plugin-spec conventions and do not copy a change across platforms implicitly.
   `linux/bashrc.local` to `~/.bashrc`.
 - `~/.bashrc` is intentionally not symlinked because Omarchy migrations edit it
   in place.
-- Theme-influenced Hyprland and Waybar files are copied; user-owned configs are
-  symlinked.
+- Omarchy owns the Hyprland entrypoint, defaults, themes, and shell. Only
+  personal Lua overrides are symlinked; monitor settings remain machine-local.
 - Omarchy's Neovim, Ghostty, and Starship configs are preserved by default;
   Linux-owned alternatives are opt-in.

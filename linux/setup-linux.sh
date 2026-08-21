@@ -49,24 +49,15 @@ backup_and_link() {
     echo "  Linked $dest -> $src"
 }
 
-# Copy with backup. Use for files Omarchy may rewrite (themes, etc.) where
-# we want our customizations as a starting point but don't want symlink
-# noise in git when Omarchy edits them.
-backup_and_copy() {
+# Remove only links created by an earlier version of this setup script.
+remove_retired_link() {
     local src="$1"
     local dest="$2"
 
-    if [[ -e "$dest" && ! -L "$dest" ]]; then
-        print_warning "Backing up existing $dest -> $dest.backup"
-        mv "$dest" "$dest.backup"
-    fi
-
-    if [[ -L "$dest" ]]; then
+    if [[ -L "$dest" && "$(readlink "$dest")" == "$src" ]]; then
         rm "$dest"
+        echo "  Removed retired link $dest"
     fi
-
-    cp "$src" "$dest"
-    echo "  Copied $dest <- $src"
 }
 
 install_tmux_plugin() {
@@ -143,21 +134,29 @@ backup_and_link "$LINUX_DIR/.config/opencode/tui.json" "$HOME/.config/opencode/t
 print_step "Linking Herdr config..."
 backup_and_link "$LINUX_DIR/.config/herdr/config.toml" "$HOME/.config/herdr/config.toml"
 
-print_step "Linking user-owned Hyprland configs..."
-mkdir -p "$HOME/.config/hypr"
-backup_and_link "$LINUX_DIR/.config/hypr/bindings.conf" "$HOME/.config/hypr/bindings.conf"
-backup_and_link "$LINUX_DIR/.config/hypr/hyprland.conf" "$HOME/.config/hypr/hyprland.conf"
-backup_and_link "$LINUX_DIR/.config/hypr/hypridle.conf" "$HOME/.config/hypr/hypridle.conf"
+print_step "Removing retired personal configs..."
+remove_retired_link "$LINUX_DIR/.config/alacritty/alacritty.toml" "$HOME/.config/alacritty/alacritty.toml"
+remove_retired_link "$LINUX_DIR/.config/hypr/bindings.conf" "$HOME/.config/hypr/bindings.conf"
+remove_retired_link "$LINUX_DIR/.config/hypr/hypridle.conf" "$HOME/.config/hypr/hypridle.conf"
+remove_retired_link "$LINUX_DIR/.config/hypr/hyprland.conf" "$HOME/.config/hypr/hyprland.conf"
+remove_retired_link "$LINUX_DIR/.config/hypr/looknfeel.conf" "$HOME/.config/hypr/looknfeel.conf"
+remove_retired_link "$LINUX_DIR/.config/hypr/omambience.conf" "$HOME/.config/hypr/omambience.conf"
+remove_retired_link "$LINUX_DIR/.config/waybar/config.jsonc" "$HOME/.config/waybar/config.jsonc"
+remove_retired_link "$LINUX_DIR/.config/waybar/style.css" "$HOME/.config/waybar/style.css"
+remove_retired_link "$LINUX_DIR/.local/bin/omambience-status" "$HOME/.local/bin/omambience-status"
+remove_retired_link "$LINUX_DIR/.local/bin/omambience-stop-all" "$HOME/.local/bin/omambience-stop-all"
+remove_retired_link "$LINUX_DIR/.local/bin/omambience-toggle" "$HOME/.local/bin/omambience-toggle"
+remove_retired_link "$LINUX_DIR/.local/bin/omambience-volume" "$HOME/.local/bin/omambience-volume"
+remove_retired_link "$LINUX_DIR/.local/bin/uair-jump" "$HOME/.local/bin/uair-jump"
+remove_retired_link "$LINUX_DIR/.local/bin/uair-notify" "$HOME/.local/bin/uair-notify"
+remove_retired_link "$LINUX_DIR/.local/bin/uair-status" "$HOME/.local/bin/uair-status"
+remove_retired_link "$LINUX_DIR/.local/bin/uair-stop" "$HOME/.local/bin/uair-stop"
+remove_retired_link "$LINUX_DIR/.local/bin/uair-toggle" "$HOME/.local/bin/uair-toggle"
 
-# Theme-influenced files: copy as a starting point, don't symlink. Omarchy's
-# theme switcher rewrites these, and we don't want those edits flowing back
-# into git. Per-machine monitors.conf is intentionally excluded.
-print_step "Seeding theme-adjacent configs (one-time copy)..."
-mkdir -p "$HOME/.config/waybar"
-backup_and_copy "$LINUX_DIR/.config/hypr/looknfeel.conf"  "$HOME/.config/hypr/looknfeel.conf"
-backup_and_copy "$LINUX_DIR/.config/hypr/omambience.conf" "$HOME/.config/hypr/omambience.conf"
-backup_and_copy "$LINUX_DIR/.config/waybar/config.jsonc"  "$HOME/.config/waybar/config.jsonc"
-backup_and_copy "$LINUX_DIR/.config/waybar/style.css"     "$HOME/.config/waybar/style.css"
+print_step "Linking personal Hyprland overrides..."
+mkdir -p "$HOME/.config/hypr"
+backup_and_link "$LINUX_DIR/.config/hypr/bindings.lua" "$HOME/.config/hypr/bindings.lua"
+backup_and_link "$LINUX_DIR/.config/hypr/input.lua" "$HOME/.config/hypr/input.lua"
 
 print_step "Linking personal ~/.local/bin scripts..."
 mkdir -p "$HOME/.local/bin"

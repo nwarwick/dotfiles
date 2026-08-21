@@ -9,7 +9,7 @@ is self-contained and does not depend on files from `mac/`.
 
 ## What gets wired up
 
-`./setup-linux.sh` does three things:
+`./setup-linux.sh` does two things:
 
 1. Appends source lines to Omarchy-owned Bash and tmux configs (idempotent),
    so Omarchy can keep migrating those files. See "Why sourced extensions"
@@ -28,24 +28,13 @@ is self-contained and does not depend on files from `mac/`.
 | `.config/herdr/config.toml` | `~/.config/herdr/config.toml` |
 | `.config/opencode/opencode.jsonc` | `~/.config/opencode/opencode.jsonc` |
 | `.config/opencode/tui.json` | `~/.config/opencode/tui.json` |
-| `.config/hypr/bindings.conf` | `~/.config/hypr/bindings.conf` |
-| `.config/hypr/hyprland.conf` | `~/.config/hypr/hyprland.conf` |
-| `.config/hypr/hypridle.conf` | `~/.config/hypr/hypridle.conf` |
+| `.config/hypr/bindings.lua` | `~/.config/hypr/bindings.lua` |
+| `.config/hypr/input.lua` | `~/.config/hypr/input.lua` |
 | `.config/tmux/tmux.conf.local` | `~/.config/tmux/tmux.conf.local` |
 | `.config/nvim/lua/plugins/tmux-navigator.lua` | `~/.config/nvim/lua/plugins/tmux-navigator.lua` |
 
-3. **Copies** (not symlinks) theme-influenced files. Omarchy's theme
-   switcher rewrites these, and we don't want those edits flowing back
-   into git. Treat the dotfiles versions as a starting point:
-
-| Source | Target |
-|---|---|
-| `.config/hypr/looknfeel.conf` | `~/.config/hypr/looknfeel.conf` |
-| `.config/hypr/omambience.conf` | `~/.config/hypr/omambience.conf` |
-| `.config/waybar/config.jsonc` | `~/.config/waybar/config.jsonc` |
-| `.config/waybar/style.css` | `~/.config/waybar/style.css` |
-
-Existing files are backed up to `*.backup` before linking or copying.
+Existing files are backed up to `*.backup` before linking.
+Retired repository-managed symlinks are removed without touching local files.
 
 OpenCode's generated dependencies, state, and authentication files remain
 machine-local; only its portable plugin configuration is symlinked.
@@ -53,7 +42,9 @@ machine-local; only its portable plugin configuration is symlinked.
 Herdr's logs, sockets, session state, and plugin lock remain machine-local;
 only its portable configuration is symlinked.
 
-`monitors.conf` is intentionally **not** tracked — it's per-machine.
+Omarchy owns the main Hyprland entrypoint and defaults. Only personal Lua
+override modules are linked. `monitors.lua` is intentionally **not** tracked
+because it is per-machine.
 
 The setup also installs a pinned `vim-tmux-navigator` checkout beneath
 `~/.config/tmux/plugins/`. Together with the Neovim plugin spec, this enables
