@@ -15,6 +15,7 @@ alias lg="lazygit"
 
 # Override Omarchy's `c` (opencode) — prefer Claude Code
 alias c="claude"
+alias oc="opencode"
 
 # Vim-style command-line editing, matching the macOS Zsh behavior.
 # Escape switches to command mode; i/a return to insert mode.
