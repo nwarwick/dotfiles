@@ -15,6 +15,9 @@ alias lg="lazygit"
 
 # Override Omarchy's `c` (opencode) — prefer Claude Code
 alias c="claude"
+opencode() {
+    EDITOR=nvim command opencode --auto "$@"
+}
 alias oc="opencode"
 
 # Vim-style command-line editing, matching the macOS Zsh behavior.

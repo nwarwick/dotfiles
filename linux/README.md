@@ -41,6 +41,15 @@ machine-local; only its portable plugin configuration is symlinked.
 
 Herdr's logs, sockets, session state, and plugin lock remain machine-local;
 only its portable configuration is symlinked.
+Its keybindings match the Mac configuration: `Ctrl+Space` is the prefix,
+`prefix+Shift+L` selects the previous workspace, and `prefix+backslash`
+splits vertically. `Ctrl+H/J/K/L` navigates Neovim splits and Herdr panes
+using the personal Neovim navigator spec and the `vim-herdr-navigation`
+plugin. Install the Herdr plugin once per machine:
+
+```bash
+herdr plugin install paulbkim-dev/vim-herdr-navigation
+```
 
 Omarchy owns the main Hyprland entrypoint and defaults. Only personal Lua
 override modules are linked. `monitors.lua` is intentionally **not** tracked
