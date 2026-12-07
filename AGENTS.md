@@ -15,6 +15,11 @@ must continue to work using only files beneath its own directory and `shared/`.
 ./linux/setup-linux.sh   # Omarchy/Arch: pacman extras + safe symlinks/copies
 ```
 
+## Git workflow
+
+Commit directly to `main`. This is a single-owner repository, so do not create
+feature branches or open pull requests unless asked.
+
 ## Structure
 
 | Path | Purpose |
