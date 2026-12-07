@@ -17,6 +17,7 @@ if [[ "$(uname)" != "Darwin" ]]; then
 fi
 
 MAC_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+SHARED_DIR="$(cd "$MAC_DIR/../shared" && pwd)"
 
 if ! xcode-select -p &>/dev/null; then
     print_step "Installing Xcode Command Line Tools..."
@@ -42,6 +43,8 @@ print_step "Installing Homebrew packages..."
 brew bundle --file="$MAC_DIR/Brewfile"
 
 mkdir -p \
+    "$HOME/.claude" \
+    "$HOME/.codex" \
     "$HOME/.config" \
     "$HOME/.config/herdr" \
     "$HOME/.config/mise" \
@@ -70,6 +73,8 @@ backup_and_link "$MAC_DIR/.zprofile" "$HOME/.zprofile"
 backup_and_link "$MAC_DIR/.zshrc" "$HOME/.zshrc"
 backup_and_link "$MAC_DIR/.gitconfig" "$HOME/.gitconfig"
 backup_and_link "$MAC_DIR/.tmux.conf" "$HOME/.tmux.conf"
+backup_and_link "$SHARED_DIR/AGENTS.md" "$HOME/.claude/CLAUDE.md"
+backup_and_link "$SHARED_DIR/AGENTS.md" "$HOME/.codex/AGENTS.md"
 backup_and_link "$MAC_DIR/.config/herdr/config.toml" "$HOME/.config/herdr/config.toml"
 backup_and_link "$MAC_DIR/.config/nvim" "$HOME/.config/nvim"
 backup_and_link "$MAC_DIR/.config/mise/config.toml" "$HOME/.config/mise/config.toml"

@@ -5,7 +5,8 @@ Linux-side complement to the macOS dotfiles. Targets [Omarchy](https://omarchy.o
 that has the same Omarchy bash defaults at `~/.local/share/omarchy/`.
 
 All source paths below are relative to the `linux/` directory. The Linux tree
-is self-contained and does not depend on files from `mac/`.
+does not depend on files from `mac/`. The one file it takes from outside
+`linux/` is `shared/AGENTS.md`, the agent instructions both platforms share.
 
 ## What gets wired up
 
@@ -19,7 +20,7 @@ is self-contained and does not depend on files from `mac/`.
 | Source | Target |
 |---|---|
 | `linux/bashrc.local` | sourced from `~/.bashrc` (not symlinked) |
-| `.claude/CLAUDE.md` | `~/.claude/CLAUDE.md` |
+| `../shared/AGENTS.md` | `~/.claude/CLAUDE.md` and `~/.codex/AGENTS.md` |
 | `.claude/settings.json` | `~/.claude/settings.json` |
 | `.claude/commands` | `~/.claude/commands` |
 | `.claude/agents` | `~/.claude/agents` |

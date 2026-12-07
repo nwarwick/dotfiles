@@ -6,7 +6,7 @@ This file provides guidance to Codex when working in this repository.
 
 Personal dotfiles with fully isolated macOS and Omarchy / Arch Linux trees.
 Do not introduce dependencies between `mac/` and `linux/`; a platform setup
-must continue to work using only files beneath its own directory.
+must continue to work using only files beneath its own directory and `shared/`.
 
 ## Setup
 
@@ -21,6 +21,7 @@ must continue to work using only files beneath its own directory.
 |---|---|
 | `mac/` | Plain Zsh, tmux, Git, mise, LazyVim, OpenCode, and Homebrew baseline |
 | `linux/` | Preserved Omarchy shell, personal Lua overrides, agent, and optional app configs |
+| `shared/AGENTS.md` | Global agent instructions for both platforms, linked to `~/.claude/CLAUDE.md` and `~/.codex/AGENTS.md`. Not guidance for this repository; that is this file |
 | `mac/setup-macos.sh` | macOS installer |
 | `linux/setup-linux.sh` | Linux installer |
 

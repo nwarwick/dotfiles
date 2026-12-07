@@ -18,6 +18,7 @@ fi
 
 DOTFILES_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 LINUX_DIR="$DOTFILES_DIR/linux"
+SHARED_DIR="$DOTFILES_DIR/shared"
 
 # Pacman packages beyond Omarchy defaults
 if command -v pacman &>/dev/null; then
@@ -30,7 +31,7 @@ else
     print_warning "pacman not found; skipping package install"
 fi
 
-mkdir -p ~/.config ~/.claude ~/.config/herdr ~/.config/opencode
+mkdir -p ~/.config ~/.claude ~/.codex ~/.config/herdr ~/.config/opencode
 
 backup_and_link() {
     local src="$1"
@@ -119,8 +120,11 @@ else
     echo "  ~/.config/tmux/tmux.conf already sources tmux.conf.local"
 fi
 
+print_step "Linking shared agent instructions..."
+backup_and_link "$SHARED_DIR/AGENTS.md" "$HOME/.claude/CLAUDE.md"
+backup_and_link "$SHARED_DIR/AGENTS.md" "$HOME/.codex/AGENTS.md"
+
 print_step "Linking Claude + MCP configs..."
-backup_and_link "$LINUX_DIR/.claude/CLAUDE.md" "$HOME/.claude/CLAUDE.md"
 backup_and_link "$LINUX_DIR/.claude/settings.json" "$HOME/.claude/settings.json"
 backup_and_link "$LINUX_DIR/.claude/commands"  "$HOME/.claude/commands"
 backup_and_link "$LINUX_DIR/.claude/agents"    "$HOME/.claude/agents"

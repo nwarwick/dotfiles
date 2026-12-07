@@ -1,7 +1,9 @@
 # Dotfiles
 
 Personal dotfiles split into independent platform trees. Changes under one
-platform do not affect the other.
+platform do not affect the other. The exception is `shared/AGENTS.md`, the
+personal instructions for coding agents, which both setups link to
+`~/.claude/CLAUDE.md` and `~/.codex/AGENTS.md`.
 
 | Platform | Setup | Details |
 |---|---|---|
